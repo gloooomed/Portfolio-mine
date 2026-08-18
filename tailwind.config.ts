@@ -5,18 +5,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
       colors: {
-        ink: "#101820",
-        porcelain: "#f7f4ee",
-        ember: "#ef233c",
-        tide: "#ff4d5a",
-        moss: "#6b8f47",
-        wine: "#b11226",
-      },
-      boxShadow: {
-        lift: "0 18px 55px rgba(16, 24, 32, 0.14)",
+        surface: {
+          DEFAULT: "#0a0a0a",
+          raised: "#111111",
+          subtle: "#141414",
+        },
+        text: {
+          primary: "#e5e5e5",
+          muted: "#737373",
+          dim: "#525252",
+        },
+        border: {
+          DEFAULT: "#262626",
+          hover: "#404040",
+          active: "#e5e5e5",
+        },
+        accent: {
+          green: "#22c55e",
+        },
       },
     },
   },
