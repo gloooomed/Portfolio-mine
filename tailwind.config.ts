@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -9,22 +10,43 @@ export default {
       },
       colors: {
         surface: {
-          DEFAULT: "#0a0a0a",
-          raised: "#111111",
-          subtle: "#141414",
+          DEFAULT: "rgb(var(--surface) / <alpha-value>)",
+          raised: "rgb(var(--surface-raised) / <alpha-value>)",
+          subtle: "rgb(var(--surface-subtle) / <alpha-value>)",
         },
         text: {
-          primary: "#e5e5e5",
-          muted: "#737373",
-          dim: "#525252",
+          primary: "rgb(var(--text-primary) / <alpha-value>)",
+          muted: "rgb(var(--text-muted) / <alpha-value>)",
+          dim: "rgb(var(--text-dim) / <alpha-value>)",
         },
         border: {
-          DEFAULT: "#262626",
-          hover: "#404040",
-          active: "#e5e5e5",
+          DEFAULT: "rgb(var(--border) / <alpha-value>)",
+          hover: "rgb(var(--border-hover) / <alpha-value>)",
+          active: "rgb(var(--border-active) / <alpha-value>)",
         },
         accent: {
-          green: "#22c55e",
+          green: "rgb(var(--accent-green) / <alpha-value>)",
+          amber: "rgb(var(--accent-amber) / <alpha-value>)",
+          sky: "rgb(var(--accent-sky) / <alpha-value>)",
+        },
+        "term-surface": {
+          DEFAULT: "rgb(var(--term-surface) / <alpha-value>)",
+          raised: "rgb(var(--term-surface-raised) / <alpha-value>)",
+          subtle: "rgb(var(--term-surface-subtle) / <alpha-value>)",
+        },
+        "term-text": {
+          primary: "rgb(var(--term-text-primary) / <alpha-value>)",
+          muted: "rgb(var(--term-text-muted) / <alpha-value>)",
+          dim: "rgb(var(--term-text-dim) / <alpha-value>)",
+        },
+        "term-border": {
+          DEFAULT: "rgb(var(--term-border) / <alpha-value>)",
+          hover: "rgb(var(--term-border-hover) / <alpha-value>)",
+        },
+        "term-accent": {
+          green: "rgb(var(--term-accent-green) / <alpha-value>)",
+          amber: "rgb(var(--term-accent-amber) / <alpha-value>)",
+          sky: "rgb(var(--term-accent-sky) / <alpha-value>)",
         },
       },
     },

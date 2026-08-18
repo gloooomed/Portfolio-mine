@@ -189,6 +189,8 @@ const TERMINAL_COMMANDS: Record<string, string[]> = {
     '  cat [file]    Read a file (e.g., "cat about.md")',
     "  neofetch      Show system information",
     "  deploy        Trigger production deployment",
+    "  darkside      Switch to dark mode",
+    "  flashbang     Switch back to light mode",
     "  clear         Clear terminal screen",
     "  sudo          Execute a command as superuser",
   ],
@@ -216,7 +218,8 @@ const TERMINAL_COMMANDS: Record<string, string[]> = {
   ],
   "cat secret.md": [
     "You found the easter egg!",
-    "I prefer Dark Mode, as you can see.",
+    "Psst — type 'darkside' if the light hurts your eyes.",
+    "('flashbang' brings it back.)",
     "Fun fact: this terminal actually works.",
   ],
   neofetch: [
@@ -241,16 +244,16 @@ const TERMINAL_COMMANDS: Record<string, string[]> = {
 /* ─── Components ────────────────────────────────────────────────────────── */
 
 const PROMPT_RULES: { re: RegExp; className: string }[] = [
-  { re: /\[(DONE|OK)\]/g, className: "text-accent-green" },
-  { re: /\[WARN\]/g, className: "text-amber-400" },
-  { re: /\[INFO\]/g, className: "text-sky-400" },
-  { re: /\[Version[^\]]*\]/g, className: "text-accent-green" },
-  { re: /"[^"]*"/g, className: "text-accent-green" },
-  { re: /\b(User|OS|Shell|Uptime|Memory|Ideology):/g, className: "text-sky-400" },
-  { re: /[.\/\\|_'-]{3,}/g, className: "text-accent-green/70" },
-  { re: /command not found:.*/g, className: "text-accent-green" },
-  { re: /not in the sudoers file\.[^$]*/g, className: "text-accent-green" },
-  { re: /you found the easter egg!/gi, className: "text-accent-green" },
+  { re: /\[(DONE|OK)\]/g, className: "text-term-accent-green" },
+  { re: /\[WARN\]/g, className: "text-term-accent-amber" },
+  { re: /\[INFO\]/g, className: "text-term-accent-sky" },
+  { re: /\[Version[^\]]*\]/g, className: "text-term-accent-green" },
+  { re: /"[^"]*"/g, className: "text-term-accent-green" },
+  { re: /\b(User|OS|Shell|Uptime|Memory|Ideology):/g, className: "text-term-accent-sky" },
+  { re: /[.\/\\|_'-]{3,}/g, className: "text-term-accent-green/70" },
+  { re: /command not found:.*/g, className: "text-term-accent-green" },
+  { re: /not in the sudoers file\.[^$]*/g, className: "text-term-accent-green" },
+  { re: /you found the easter egg!/gi, className: "text-term-accent-green" },
 ];
 
 function highlightLine(text: string): { text: string; className?: string }[] {
@@ -286,17 +289,17 @@ function highlightLine(text: string): { text: string; className?: string }[] {
 function ShellPrompt() {
   return (
     <span className="shrink-0 select-none">
-      <span className="text-accent-green">root</span>
-      <span className="text-text-dim">@</span>
-      <span className="text-accent-green">abhi</span>
-      <span className="text-text-dim">:</span>
-      <span className="text-sky-400">~</span>
-      <span className="text-accent-green ml-1.5">❯</span>
+      <span className="text-term-accent-green">root</span>
+      <span className="text-term-accent-green/60">@</span>
+      <span className="text-term-accent-green">abhi</span>
+      <span className="text-term-accent-green/60">:</span>
+      <span className="text-term-accent-green/80">~</span>
+      <span className="text-term-accent-green ml-1.5">❯</span>
     </span>
   );
 }
 
-function Terminal() {
+function Terminal({ isDark, setTheme }: { isDark: boolean; setTheme: (dark: boolean) => void }) {
   const [lines, setLines] = useState<{ type: "system" | "input" | "output"; text: string }[]>([
     { type: "system", text: "Fedora [Version 6.9.9-release]" },
     { type: "system", text: 'Connected to session "portfolio-root".' },
@@ -321,6 +324,31 @@ function Terminal() {
       return;
     }
 
+    if (trimmed === "darkside") {
+      if (isDark) {
+        newLines.push({ type: "output", text: "Already in the dark. Try 'flashbang' to get out." });
+      } else {
+        newLines.push({ type: "output", text: "Welcome to the dark side." });
+        setTheme(true);
+      }
+      setLines(newLines);
+      setInput("");
+      return;
+    }
+
+    if (trimmed === "flashbang") {
+      if (!isDark) {
+        newLines.push({ type: "output", text: "It's already bright in here." });
+      } else {
+        newLines.push({ type: "output", text: "*FLASHBANG DEPLOYED*" });
+        newLines.push({ type: "output", text: "Vision restored. Welcome back to the light." });
+        setTheme(false);
+      }
+      setLines(newLines);
+      setInput("");
+      return;
+    }
+
     const output = TERMINAL_COMMANDS[trimmed];
     if (output) {
       output.forEach((line) => newLines.push({ type: "output", text: line }));
@@ -333,15 +361,15 @@ function Terminal() {
   };
 
   return (
-    <div className="w-full border border-border rounded-xl bg-surface-raised overflow-hidden font-mono text-sm flex flex-col min-h-[240px] sm:min-h-[280px] lg:min-h-[320px]">
+    <div className="w-full border border-term-border rounded-xl bg-term-surface-raised overflow-hidden font-mono text-sm flex flex-col min-h-[240px] sm:min-h-[280px] lg:min-h-[320px]">
       {/* Title bar */}
-      <div className="relative flex items-center gap-2 px-4 py-2 border-b border-border bg-surface-subtle shrink-0">
+      <div className="relative flex items-center gap-2 px-4 py-2 border-b border-term-border bg-term-surface-subtle shrink-0">
         <div className="flex gap-1.5 z-10">
           <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
           <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
         </div>
-        <div className="absolute inset-0 flex items-center justify-center text-[10px] text-text-dim font-medium tracking-wide pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center text-[10px] text-term-text-dim font-medium tracking-wide pointer-events-none">
           zsh — root@abhi-portfolio:~
         </div>
       </div>
@@ -358,12 +386,12 @@ function Terminal() {
         {lines.map((line, i) => (
           <div key={i} className="mb-1">
             {line.type === "input" ? (
-              <div className="flex items-center gap-2 text-text-primary">
+              <div className="flex items-center gap-2 text-term-accent-green">
                 <ShellPrompt />
                 <span className="font-medium">{line.text}</span>
               </div>
             ) : (
-              <div className={`whitespace-pre-wrap ${line.type === "system" ? "text-text-muted" : "text-text-primary"}`}>
+              <div className={`whitespace-pre-wrap ${line.type === "system" ? "text-term-accent-green/60" : "text-term-accent-green"}`}>
                 {highlightLine(line.text).map((seg, si) => (
                   <span key={si} className={seg.className}>
                     {seg.text}
@@ -374,11 +402,11 @@ function Terminal() {
           </div>
         ))}
         {/* Input line */}
-        <div className="flex items-center gap-2 text-text-primary">
+        <div className="flex items-center gap-2 text-term-accent-green">
           <ShellPrompt />
           <input
             type="text"
-            className="bg-transparent border-none outline-none flex-1 font-mono text-text-primary placeholder-transparent focus:ring-0 p-0 text-[13px] caret-[#22c55e]"
+            className="bg-transparent border-none outline-none flex-1 font-mono text-term-accent-green placeholder-transparent focus:ring-0 p-0 text-[13px] caret-term-accent-green"
             autoComplete="off"
             spellCheck={false}
             value={input}
@@ -420,19 +448,19 @@ function LiveLogs() {
   }, []);
 
   return (
-    <div className="p-4 rounded-xl border border-border bg-surface overflow-hidden h-[180px] flex flex-col">
-      <div className="flex items-center justify-between mb-2 pb-2 border-b border-white/10">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-text-dim flex items-center gap-2">
-          <Server size={12} className="text-text-muted" />
+    <div className="p-4 rounded-xl border border-term-border bg-term-surface overflow-hidden h-[180px] flex flex-col">
+      <div className="flex items-center justify-between mb-2 pb-2 border-b border-term-border">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-term-text-dim flex items-center gap-2">
+          <Server size={12} className="text-term-text-muted" />
           Live Logs
         </span>
-        <span className="text-[9px] font-mono text-text-dim">stdout</span>
+        <span className="text-[9px] font-mono text-term-text-dim">stdout</span>
       </div>
       <div className="flex-1 overflow-hidden flex flex-col justify-end font-mono text-[10px] leading-relaxed gap-1">
         {logs.map((log, i) => {
           const isWarn = log.includes("[WARN]");
           return (
-            <div key={i} className={`log-entry ${isWarn ? "text-amber-400" : "text-green-400"}`}>
+            <div key={i} className={`log-entry ${isWarn ? "text-term-accent-amber" : "text-term-accent-green"}`}>
               {log}
             </div>
           );
@@ -577,6 +605,29 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
+/* ─── Theme (light by default, "darkside" toggles dark) ──────────────────── */
+
+function useTheme() {
+  const [isDark, setIsDark] = useState(() => {
+    try {
+      return localStorage.getItem("theme") === "dark";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDark);
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+  }, [isDark]);
+
+  return { isDark, setTheme: setIsDark };
+}
+
 /* ─── Floating Nav ──────────────────────────────────────────────────────── */
 
 function FloatingNav({ activeSection }: { activeSection: string }) {
@@ -618,6 +669,7 @@ function FloatingNav({ activeSection }: { activeSection: string }) {
 
 function App() {
   const activeSection = useActiveSection(navItems.map((n) => n.id));
+  const { isDark, setTheme } = useTheme();
   useFadeIn();
   useTypewriterTitle();
 
@@ -683,14 +735,14 @@ function App() {
             <div className="pt-1">
               <CopyEmailButton
                 label="Get in touch"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-text-primary text-surface rounded-full text-sm font-medium hover:bg-white/80 transition-all duration-200 shadow-md shadow-black/20 active:scale-95 w-fit"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-text-primary text-surface rounded-full text-sm font-medium hover:opacity-85 transition-all duration-200 shadow-md shadow-black/20 active:scale-95 w-fit"
               />
             </div>
           </div>
 
           {/* Terminal */}
           <div className="w-full mt-4 lg:mt-2">
-            <Terminal />
+            <Terminal isDark={isDark} setTheme={setTheme} />
           </div>
         </section>
 

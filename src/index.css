@@ -3,11 +3,69 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: "JetBrains Mono", monospace;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Light theme (default) */
+  --surface: 245 245 244;
+  --surface-raised: 255 255 255;
+  --surface-subtle: 231 229 228;
+  --text-primary: 28 25 23;
+  --text-muted: 87 83 78;
+  --text-dim: 120 113 108;
+  --border: 214 211 209;
+  --border-hover: 168 162 158;
+  --border-active: 28 25 23;
+  --accent-green: 22 163 74;
+  --accent-amber: 180 83 9;
+  --accent-sky: 2 132 199;
+
+  /* Terminal / live-logs panels always invert relative to the page theme */
+  --term-surface: 10 10 10;
+  --term-surface-raised: 17 17 17;
+  --term-surface-subtle: 20 20 20;
+  --term-text-primary: 229 229 229;
+  --term-text-muted: 115 115 115;
+  --term-text-dim: 82 82 82;
+  --term-border: 38 38 38;
+  --term-border-hover: 64 64 64;
+  --term-accent-green: 34 197 94;
+  --term-accent-amber: 251 191 36;
+  --term-accent-sky: 56 189 248;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Dark theme */
+  --surface: 10 10 10;
+  --surface-raised: 17 17 17;
+  --surface-subtle: 20 20 20;
+  --text-primary: 229 229 229;
+  --text-muted: 115 115 115;
+  --text-dim: 82 82 82;
+  --border: 38 38 38;
+  --border-hover: 64 64 64;
+  --border-active: 229 229 229;
+  --accent-green: 34 197 94;
+  --accent-amber: 251 191 36;
+  --accent-sky: 56 189 248;
+
+  /* Terminal / live-logs panels always invert relative to the page theme */
+  --term-surface: 245 245 244;
+  --term-surface-raised: 255 255 255;
+  --term-surface-subtle: 231 229 228;
+  --term-text-primary: 28 25 23;
+  --term-text-muted: 87 83 78;
+  --term-text-dim: 120 113 108;
+  --term-border: 214 211 209;
+  --term-border-hover: 168 162 158;
+  --term-accent-green: 22 163 74;
+  --term-accent-amber: 180 83 9;
+  --term-accent-sky: 2 132 199;
 }
 
 * {
@@ -17,13 +75,13 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #0a0a0a;
-  color: #e5e5e5;
+  background: rgb(var(--surface));
+  color: rgb(var(--text-primary));
 }
 
 ::selection {
-  background: #262626;
-  color: #e5e5e5;
+  background: rgb(var(--border));
+  color: rgb(var(--text-primary));
 }
 
 /* Scrollbar */
@@ -34,11 +92,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: rgb(var(--border));
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: rgb(var(--border-hover));
 }
 
 /* Section header with extending rule */
@@ -50,7 +108,7 @@ body {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: #737373;
+  color: rgb(var(--text-muted));
 }
 .section-header::before {
   content: "";
@@ -58,13 +116,13 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 9999px;
-  background: #22c55e;
+  background: rgb(var(--accent-green));
 }
 .section-header::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: #262626;
+  background: rgb(var(--border));
 }
 
 /* Fade in animation */
